@@ -22,7 +22,7 @@ export default function App() {
 
   return (
     <div className="min-h-dvh">
-      <main className="relative mx-auto min-h-dvh w-full max-w-[440px] overflow-x-hidden bg-paper shadow-[0_0_60px_rgba(60,45,25,0.12)]">
+      <main className="relative mx-auto min-h-dvh w-full max-w-[600px] overflow-x-clip bg-paper shadow-[0_0_60px_rgba(60,45,25,0.12)]">
         <AnimatePresence>
           {!gateDone && <OpeningExperience key="gate" onOpen={handleOpen} onDone={() => setGateDone(true)} />}
         </AnimatePresence>
@@ -31,10 +31,10 @@ export default function App() {
           <>
             <MusicPlayer isMuted={isMuted} />
             <FloatingPetals />
-            <HeroSection />
-            <CoupleSection />
+            <HeroSection isMuted={isMuted} onToggleMute={() => setIsMuted((m) => !m)} />
             <EventTimeline />
             <CountdownClock />
+            <CoupleSection />
             <Footer />
 
             <div className="pointer-events-none fixed inset-x-0 bottom-5 z-40 flex justify-center">

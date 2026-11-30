@@ -1,39 +1,39 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 
-const DOOR_EASE = [0.65, 0, 0.35, 1];
+const CURTAIN_EASE = [0.65, 0, 0.22, 1];
 
-function Door({ side, isOpening }) {
+function CurtainPanel({ side, isOpening }) {
   const isLeft = side === 'left';
+
   return (
     <motion.div
       className={`absolute inset-y-0 w-1/2 overflow-hidden ${isLeft ? 'left-0' : 'right-0'}`}
-      style={{ transformOrigin: isLeft ? 'left center' : 'right center', backfaceVisibility: 'hidden' }}
+      style={{ transformOrigin: isLeft ? 'left center' : 'right center' }}
       initial={false}
-      animate={isOpening ? { rotateY: isLeft ? -110 : 110 } : { rotateY: 0 }}
-      transition={{ duration: 2, delay: 0.5, ease: DOOR_EASE }}
+      animate={
+        isOpening
+          ? { x: isLeft ? '-100%' : '100%', scaleX: 0.9 }
+          : { x: '0%', scaleX: 1 }
+      }
+      transition={{ duration: 1.9, delay: 0.15, ease: CURTAIN_EASE }}
     >
       <img
-        src="/images/gate.jpg"
+        src="/images/curtain-velvet.jpg"
         alt=""
         draggable={false}
-        className={`absolute inset-y-0 h-full w-[200%] max-w-none object-cover ${isLeft ? 'left-0' : 'right-0'}`}
+        className={`absolute inset-y-0 h-full w-[200%] max-w-none object-cover ${
+          isLeft ? 'left-0' : 'right-0'
+        }`}
       />
-      <motion.div
-        className="absolute inset-0"
+      {/* Soft center-seam depth shadow */}
+      <div
+        className="pointer-events-none absolute inset-0"
         style={{
           background: isLeft
-            ? 'linear-gradient(to right, transparent 60%, rgba(60,40,20,0.18))'
-            : 'linear-gradient(to left, transparent 60%, rgba(60,40,20,0.18))',
+            ? 'linear-gradient(to right, rgba(20,4,6,0.25) 0%, transparent 18%, transparent 82%, rgba(15,2,4,0.45) 100%)'
+            : 'linear-gradient(to left, rgba(20,4,6,0.25) 0%, transparent 18%, transparent 82%, rgba(15,2,4,0.45) 100%)',
         }}
-        animate={{ opacity: isOpening ? 0 : 1 }}
-        transition={{ duration: 0.6 }}
-      />
-      <motion.div
-        className="absolute inset-0 bg-[#3a2a18]"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: isOpening ? 0.35 : 0 }}
-        transition={{ duration: 2, delay: 0.5, ease: DOOR_EASE }}
       />
     </motion.div>
   );
@@ -46,56 +46,55 @@ export default function OpeningExperience({ onOpen, onDone }) {
     if (isOpening) return;
     setIsOpening(true);
     onOpen();
-    setTimeout(onDone, 2700);
+    setTimeout(onDone, 2100);
   };
 
   return (
     <motion.div
       className="fixed inset-0 z-50 flex justify-center"
-      exit={{ opacity: 0, transition: { duration: 0.4 } }}
+      exit={{ opacity: 0, transition: { duration: 0.35 } }}
     >
       <div
-        className="relative h-dvh w-full max-w-[440px] cursor-pointer overflow-hidden select-none"
-        style={{ perspective: 1600 }}
+        role="button"
+        tabIndex={0}
+        aria-label="Tap to open wedding invitation"
+        className="relative h-dvh w-full max-w-[600px] cursor-pointer overflow-hidden select-none"
         onClick={handleOpen}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleOpen();
+          }
+        }}
       >
+        {/* Warm golden light bloom as the curtains part */}
         <motion.div
           className="pointer-events-none absolute inset-0 z-10"
-          style={{ background: 'radial-gradient(ellipse at center, rgba(255,248,235,0.95), rgba(255,248,235,0) 65%)' }}
+          style={{
+            background:
+              'radial-gradient(ellipse at center, rgba(255,244,220,0.65), rgba(255,244,220,0) 68%)',
+          }}
           initial={{ opacity: 0 }}
-          animate={{ opacity: isOpening ? [0, 1, 0] : 0 }}
-          transition={{ duration: 2.4, delay: 0.4, times: [0, 0.35, 1] }}
+          animate={{ opacity: isOpening ? [0, 0.9, 0] : 0 }}
+          transition={{ duration: 1.8, delay: 0.2, times: [0, 0.35, 1] }}
         />
 
-        <Door side="left" isOpening={isOpening} />
-        <Door side="right" isOpening={isOpening} />
+        <CurtainPanel side="left" isOpening={isOpening} />
+        <CurtainPanel side="right" isOpening={isOpening} />
 
+        {/* Subtle bottom vignette & "TAP TO OPEN" prompt */}
         <motion.div
-          className="absolute inset-x-0 top-[38%] z-20 flex flex-col items-center"
-          animate={isOpening ? { opacity: 0, scale: 0.85 } : { opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="relative">
-            <span className="absolute -inset-3 animate-ping rounded-full border border-gold/40 [animation-duration:2.5s]" />
-            <div className="relative flex size-32 flex-col items-center justify-center rounded-full border border-gold/60 bg-paper/95 shadow-[0_10px_40px_rgba(90,60,20,0.25)]">
-              <div className="absolute inset-1.5 rounded-full border border-gold/30" />
-              <span className="font-serif text-[38px] leading-none text-ink">
-                A<span className="italic text-gold">&amp;</span>M
-              </span>
-              <span className="eyebrow mt-1 text-[9px] text-muted">07 · 11 · 26</span>
-            </div>
-          </div>
-        </motion.div>
-
-        <motion.div
-          className="absolute inset-x-0 bottom-10 z-20 flex justify-center"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col items-center bg-gradient-to-t from-black/70 via-black/25 to-transparent pt-16 pb-10"
           animate={{ opacity: isOpening ? 0 : 1 }}
-          transition={{ duration: 0.4 }}
+          transition={{ duration: 0.35 }}
         >
-          <div className="rounded-full border border-gold/50 bg-paper/90 px-6 py-3 text-center shadow-[0_8px_30px_rgba(90,60,20,0.2)] backdrop-blur">
-            <p className="font-serif text-lg italic leading-none text-ink">You are invited</p>
-            <p className="eyebrow mt-1.5 text-[10px] text-gold">Tap to open the gates</p>
-          </div>
+          <motion.p
+            className="font-serif text-[13px] font-medium tracking-[0.38em] text-[#FBF6EC] uppercase [text-shadow:0_2px_10px_rgba(0,0,0,0.8)]"
+            animate={{ opacity: [0.65, 1, 0.65] }}
+            transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            Tap to Open
+          </motion.p>
         </motion.div>
       </div>
     </motion.div>
