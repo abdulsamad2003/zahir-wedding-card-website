@@ -13,7 +13,7 @@ export default function Footer() {
       <Ornament className="my-8" />
 
       <p className="font-serif text-3xl text-[#E8CF9A] sm:text-4xl">
-        Z <span className="italic">&amp;</span> N &middot; K <span className="italic">&amp;</span> S
+        K <span className="italic">&amp;</span> S &middot; Z <span className="italic">&amp;</span> N
       </p>
       <p className="eyebrow mt-2 text-[#FAF3E7]/60">25 – 27 · 12 · 2026</p>
     </footer>

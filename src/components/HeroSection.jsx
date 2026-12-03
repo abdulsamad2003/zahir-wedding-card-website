@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
 import { ChevronDown, Pause, Play } from 'lucide-react';
 
@@ -64,17 +64,17 @@ function MonogramCrest() {
         ))}
       </svg>
 
-      {/* Balanced Z&N / K&S Monogram */}
+      {/* Balanced K&S / Z&N Monogram */}
       <div
         className="relative flex flex-col items-center justify-center leading-none text-[#E2C17E] select-none"
         style={{ textShadow: '0 2px 8px rgba(0,0,0,0.45)' }}
       >
         <span className="font-serif text-[22px] font-medium tracking-[0.16em] sm:text-[26px]">
-          Z<span className="mx-1 font-script text-[24px] text-[#D4AF6A] sm:text-[28px]">&amp;</span>N
+          K<span className="mx-1 font-script text-[24px] text-[#D4AF6A] sm:text-[28px]">&amp;</span>S
         </span>
         <span className="my-1.5 h-px w-10 bg-[#D4AF6A]/55" />
         <span className="font-serif text-[22px] font-medium tracking-[0.16em] sm:text-[26px]">
-          K<span className="mx-1 font-script text-[24px] text-[#D4AF6A] sm:text-[28px]">&amp;</span>S
+          Z<span className="mx-1 font-script text-[24px] text-[#D4AF6A] sm:text-[28px]">&amp;</span>N
         </span>
       </div>
     </div>
@@ -157,7 +157,7 @@ function UnifiedArchSection() {
             <ArchBismillahContent progress={p1} />
           </motion.div>
 
-          {/* Stage 2: Zahir weds Nabiya */}
+          {/* Stage 2: Kaif weds Shifa */}
           <motion.div
             ref={stage2Ref}
             style={{ opacity: stage2Opacity, '--p': 0 }}
@@ -165,17 +165,17 @@ function UnifiedArchSection() {
           >
             <ArchWeddingDetails
               progress={p2}
-              groom="Zahir Khan Deoda"
-              groomParent="Son of Mr. Wahid Gulamnabi Khan Deoda"
-              bride="Nabiya Langa"
-              brideParent="Daughter of Mr. Iqbal Mohiddin Khan Langa"
-              nikkahDate="Nikkah · Saturday, 26th December 2026"
-              hijriDate="16th Rajab, 1448 Hijri"
+              groom="Kaif Khan Deoda"
+              groomParent="Son of Mr. Javed Maqbool Khan Deoda"
+              bride="Shifa Khan"
+              brideParent="Daughter of Mr. Anzar Rahim Khan"
+              nikkahDate="Nikkah · Friday, 25th December 2026"
+              hijriDate="15th Rajab, 1448 Hijri"
               timeVenue="After Namaz-e-Asar at Aqsa Masjid, Yerwada"
             />
           </motion.div>
 
-          {/* Stage 3: Kaif weds Shifa */}
+          {/* Stage 3: Zahir weds Nabiya */}
           <motion.div
             ref={stage3Ref}
             style={{ opacity: stage3Opacity, '--p': 0 }}
@@ -183,12 +183,12 @@ function UnifiedArchSection() {
           >
             <ArchWeddingDetails
               progress={p3}
-              groom="Kaif Khan Deoda"
-              groomParent="Son of Mr. Javed Maqbool Khan Deoda"
-              bride="Shifa Khan"
-              brideParent="Daughter of Mr. Anzar Rahim Khan"
-              nikkahDate="Nikkah · Friday, 25th December 2026"
-              hijriDate="15th Rajab, 1448 Hijri"
+              groom="Zahir Khan Deoda"
+              groomParent="Son of Mr. Wahid Gulamnabi Khan Deoda"
+              bride="Nabiya Langa"
+              brideParent="Daughter of Mr. Iqbal Mohiddin Khan Langa"
+              nikkahDate="Nikkah · Saturday, 26th December 2026"
+              hijriDate="16th Rajab, 1448 Hijri"
               timeVenue="After Namaz-e-Asar at Aqsa Masjid, Yerwada"
             />
           </motion.div>
@@ -315,41 +315,22 @@ function ArchBismillahContent({ progress }) {
   );
 }
 
-function CoupleWalkPoster() {
-  return (
-    <div
-      className="pointer-events-none absolute inset-x-0 flex justify-center"
-      style={{ bottom: '13%', height: '26%' }}
-      aria-hidden="true"
-    >
-      <img
-        src="/couple-walk-poster.webp"
-        alt="Zahir & Nabiya and Kaif & Shifa"
-        draggable="false"
-        loading="eager"
-        decoding="async"
-        className="block h-full w-auto select-none"
-      />
-    </div>
-  );
-}
-
 export default function HeroSection({ isMuted, onToggleMute }) {
   const heroRef = useRef(null);
+  const [heroRevealed, setHeroRevealed] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end end'],
   });
 
+  useMotionValueEvent(scrollYProgress, 'change', (v) => {
+    const shouldReveal = v > 0.08;
+    setHeroRevealed((prev) => (prev === shouldReveal ? prev : shouldReveal));
+  });
+
   // Zoom background smoothly as user scrolls through the entrance
   const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.2]);
-  // Reveal crest & couple names smoothly on scroll
-  const crestOpacity = useTransform(scrollYProgress, [0.1, 0.42], [0, 1]);
-  const crestY = useTransform(scrollYProgress, [0.1, 0.42], [22, 0]);
-  const crestScale = useTransform(scrollYProgress, [0.1, 0.42], [0.92, 1]);
-  const titleOpacity = useTransform(scrollYProgress, [0.2, 0.54], [0, 1]);
-  const titleY = useTransform(scrollYProgress, [0.2, 0.54], [18, 0]);
   const scrollCueOpacity = useTransform(scrollYProgress, [0, 0.18], [1, 0]);
 
   const handleScrollCue = () => {
@@ -362,7 +343,7 @@ export default function HeroSection({ isMuted, onToggleMute }) {
     <>
       {/* Section 1: Royal Palace Entrance Start Point */}
       <section ref={heroRef} className="relative h-[190dvh]">
-        <div className="sticky top-0 flex h-dvh min-h-[640px] flex-col items-center justify-center overflow-hidden bg-[#240C0C] px-6 text-center">
+        <div className="sticky top-0 flex h-dvh min-h-[640px] flex-col items-center justify-start overflow-hidden bg-[#240C0C] px-6 pt-[7dvh] text-center sm:pt-[8dvh]">
           <motion.div
             className="pointer-events-none absolute inset-0 will-change-transform"
             style={{
@@ -371,66 +352,75 @@ export default function HeroSection({ isMuted, onToggleMute }) {
             }}
           >
             <img
-              src="/gate-image.webp"
-              alt=""
+              src="/images/gate-two-couples.jpg"
+              alt="Kaif & Shifa and Zahir & Nabiya"
               draggable="false"
               loading="eager"
               decoding="async"
               className="absolute inset-0 h-full w-full object-cover select-none"
             />
-            <CoupleWalkPoster />
           </motion.div>
 
           <div
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                'linear-gradient(180deg, rgba(255,247,236,0.84) 0%, rgba(255,247,236,0.62) 14%, rgba(255,247,236,0.22) 27%, rgba(255,247,236,0.50) 41%, rgba(255,247,236,0.34) 52%, rgba(255,247,236,0) 63%)',
+                'linear-gradient(180deg, rgba(12,4,6,0.72) 0%, rgba(12,4,6,0.52) 18%, rgba(12,4,6,0.34) 36%, rgba(12,4,6,0.42) 52%, rgba(12,4,6,0.18) 68%, rgba(12,4,6,0) 80%)',
             }}
             aria-hidden="true"
           />
 
-          <div className="relative z-10 flex flex-col items-center pb-16">
-            <motion.div style={{ opacity: crestOpacity, y: crestY, scale: crestScale }}>
+          <div className="relative z-10 flex flex-col items-center">
+            <motion.div
+              initial={false}
+              animate={
+                heroRevealed
+                  ? { opacity: 1, y: 0, scale: 1 }
+                  : { opacity: 0, y: 20, scale: 0.92 }
+              }
+              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+            >
               <MonogramCrest />
             </motion.div>
 
             <motion.div
-              style={{ opacity: titleOpacity, y: titleY }}
-              className="mt-6 flex flex-col items-center"
+              initial={false}
+              animate={heroRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+              transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-4 flex flex-col items-center"
             >
               <h1
-                className="font-script text-[48px] leading-[1.08] text-[#4A1119] sm:text-[60px]"
+                className="font-script text-[42px] leading-[1.08] text-[#FAF3E7] sm:text-[52px]"
                 style={{
                   textShadow:
-                    '0 2px 24px rgba(255,248,236,0.98), 0 0 12px rgba(255,248,236,0.95)',
-                }}
-              >
-                Zahir{' '}
-                <span className="mx-1 font-serif text-[20px] font-medium italic tracking-wide text-[#73232E] sm:text-[24px]">
-                  weds
-                </span>{' '}
-                Nabiya
-              </h1>
-
-              <div className="my-2 flex items-center justify-center gap-3">
-                <span className="h-px w-10 bg-[#6E202B]/45" />
-                <span className="font-serif text-base italic text-[#6E202B]">&amp;</span>
-                <span className="h-px w-10 bg-[#6E202B]/45" />
-              </div>
-
-              <p
-                className="font-script text-[48px] leading-[1.08] text-[#4A1119] sm:text-[60px]"
-                style={{
-                  textShadow:
-                    '0 2px 24px rgba(255,248,236,0.98), 0 0 12px rgba(255,248,236,0.95)',
+                    '0 4px 24px rgba(0,0,0,0.85), 0 1px 8px rgba(0,0,0,0.75)',
                 }}
               >
                 Kaif{' '}
-                <span className="mx-1 font-serif text-[20px] font-medium italic tracking-wide text-[#73232E] sm:text-[24px]">
+                <span className="mx-1 font-serif text-[18px] font-medium italic tracking-wide text-[#E8CF9A] sm:text-[22px]">
                   weds
                 </span>{' '}
                 Shifa
+              </h1>
+
+              <div className="my-1.5 flex items-center justify-center gap-3">
+                <span className="h-px w-10 bg-[#D4AF6A]/65" />
+                <span className="font-serif text-base italic text-[#E8CF9A]">&amp;</span>
+                <span className="h-px w-10 bg-[#D4AF6A]/65" />
+              </div>
+
+              <p
+                className="font-script text-[42px] leading-[1.08] text-[#FAF3E7] sm:text-[52px]"
+                style={{
+                  textShadow:
+                    '0 4px 24px rgba(0,0,0,0.85), 0 1px 8px rgba(0,0,0,0.75)',
+                }}
+              >
+                Zahir{' '}
+                <span className="mx-1 font-serif text-[18px] font-medium italic tracking-wide text-[#E8CF9A] sm:text-[22px]">
+                  weds
+                </span>{' '}
+                Nabiya
               </p>
             </motion.div>
           </div>
@@ -439,8 +429,8 @@ export default function HeroSection({ isMuted, onToggleMute }) {
             <motion.button
               type="button"
               onClick={handleScrollCue}
-              style={{ opacity: scrollCueOpacity, textShadow: '0 1px 10px rgba(255,248,236,0.9)' }}
-              className="group flex cursor-pointer flex-col items-center gap-1 text-[#3D161B] transition-opacity hover:opacity-80"
+              style={{ opacity: scrollCueOpacity, textShadow: '0 2px 10px rgba(0,0,0,0.85)' }}
+              className="group flex cursor-pointer flex-col items-center gap-1 text-[#FAF3E7] transition-opacity hover:opacity-80"
             >
               <span className="text-[10px] font-medium tracking-[0.35em] uppercase">Scroll</span>
               <motion.span

@@ -1,5 +1,4 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React from 'react';
 import { MapPin, Moon, Navigation } from 'lucide-react';
 import { Reveal } from './ui';
 
@@ -47,99 +46,72 @@ const walimaEvent = {
   mapQuery: 'K. K. Mangal Lawns, Tingre Nagar, Airport Road, Pune 411006',
 };
 
-function NikkahCardContent({ ceremony }) {
-  return (
-    <div className="flex flex-col items-center text-center text-[#4E151D]">
-      <Moon className="size-5 stroke-[1.5] text-[#6B2D35]" />
-
-      <p className="mt-1.5 text-[9.5px] font-medium tracking-[0.26em] text-[#6B2D35] uppercase sm:text-[10px]">
-        And We Said Yes
-      </p>
-      <h3 className="mt-0.5 font-serif text-[18px] font-medium tracking-[0.14em] text-[#4E151D] uppercase sm:text-[20px]">
-        {ceremony.couple}
-      </h3>
-      <p className="text-[10px] font-semibold tracking-[0.34em] text-[#7A3B43] uppercase">
-        Nikkah
-      </p>
-
-      <div className="my-2 flex items-center justify-center gap-3">
-        <span className="h-px w-10 bg-[#8C5B5E]/40" />
-        <span className="size-1.5 rotate-45 border border-[#6B2D35]" />
-        <span className="h-px w-10 bg-[#8C5B5E]/40" />
-      </div>
-
-      <p className="text-[10px] font-medium tracking-[0.26em] text-[#6B2D35] uppercase">
-        {ceremony.day}
-      </p>
-
-      <p className="mt-0.5 font-serif text-[32px] font-semibold italic leading-none text-[#4E151D] sm:text-[36px]">
-        {ceremony.dateNum}
-        <sup className="ml-0.5 text-[16px] font-medium">{ceremony.suffix}</sup>
-      </p>
-
-      <p className="mt-1 text-[10.5px] font-medium tracking-[0.24em] text-[#4E151D] uppercase sm:text-[11px]">
-        {ceremony.monthYear}
-      </p>
-      <p className="mt-0.5 font-serif text-[12px] italic text-[#7A3B43]">{ceremony.hijri}</p>
-      <p className="mt-0.5 text-[10px] font-medium tracking-[0.18em] text-[#4E151D] uppercase">
-        {ceremony.time}
-      </p>
-      <p className="mt-1 text-[10.5px] font-semibold tracking-[0.2em] text-[#4E151D] uppercase sm:text-[11px]">
-        {ceremony.venue}
-      </p>
-
-      <a
-        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ceremony.mapQuery)}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#5B2E35] px-5 py-1.5 text-[10px] font-medium tracking-[0.22em] text-[#FAF3E7] uppercase shadow-[0_6px_18px_rgba(78,21,29,0.28)] transition-transform hover:bg-[#492228] active:scale-95"
-      >
-        <MapPin className="size-3.5" />
-        <span>Directions</span>
-      </a>
-    </div>
-  );
-}
-
 function UnifiedNikkahSection() {
-  const sectionRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start 0.5', 'end end'],
-  });
-
-  const stage1Opacity = useTransform(scrollYProgress, [0, 0.12, 0.44, 0.52], [0, 1, 1, 0]);
-  const stage1Y = useTransform(scrollYProgress, [0, 0.12], [18, 0]);
-  const stage2Opacity = useTransform(scrollYProgress, [0.5, 0.6, 1], [0, 1, 1]);
-  const stage2Y = useTransform(scrollYProgress, [0.5, 0.6], [18, 0]);
-
   return (
-    <section ref={sectionRef} className="relative h-[260dvh]">
-      <div className="sticky top-0 flex h-dvh min-h-[660px] flex-col items-center justify-start overflow-hidden bg-[#F5E8D3]">
-        <img
-          src="/images/mughal-arch-nikkah.jpg"
-          alt=""
-          draggable="false"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center select-none"
-        />
+    <section className="relative isolate flex min-h-dvh flex-col items-center justify-start overflow-hidden bg-[#24080D] pt-[22dvh] pb-24 text-center sm:pt-[23dvh]">
+      <img
+        src="/images/nikkah-masjid-arch.jpg"
+        alt=""
+        draggable="false"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center select-none"
+      />
 
-        {/* Upper cream archway content (leaves floral parda & seated couple clear below) */}
-        <div className="relative z-10 mt-[11dvh] w-full max-w-[330px] px-4 sm:mt-[11.5dvh]">
-          <motion.div
-            style={{ opacity: stage1Opacity, y: stage1Y }}
-            className="absolute inset-x-0 top-0"
-          >
-            <NikkahCardContent ceremony={nikkahCeremonies[0]} />
-          </motion.div>
+      {/* Spacious single-column Nikkah layout inside the Masjid Dusk Archway */}
+      <Reveal className="relative z-10 mx-auto flex w-full max-w-[330px] flex-col items-center px-4 text-[#FAF3E7] [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]">
+        <Moon className="size-5 stroke-[1.5] text-[#E8CF9A]" />
 
-          <motion.div
-            style={{ opacity: stage2Opacity, y: stage2Y }}
-            className="absolute inset-x-0 top-0"
-          >
-            <NikkahCardContent ceremony={nikkahCeremonies[1]} />
-          </motion.div>
+        <h2 className="mt-2 font-script text-[46px] leading-none text-[#FAF3E7] sm:text-[52px]">
+          Nikkah
+        </h2>
+
+        <div className="my-4 flex items-center justify-center gap-3">
+          <span className="h-px w-10 bg-[#D4AF6A]/55" />
+          <span className="size-1.5 rotate-45 border border-[#E8CF9A]" />
+          <span className="h-px w-10 bg-[#D4AF6A]/55" />
         </div>
-      </div>
+
+        <div className="space-y-4">
+          {nikkahCeremonies.map((c) => (
+            <div key={c.couple}>
+              <p className="font-script text-[30px] leading-tight text-[#E8CF9A] sm:text-[34px]">
+                {c.couple}
+              </p>
+              <p className="mt-0.5 text-[11px] font-medium tracking-[0.2em] text-[#FAF3E7] uppercase">
+                {c.day}, {c.dateNum}
+                {c.suffix} {c.monthYear}
+              </p>
+              <p className="mt-0.5 font-serif text-[12.5px] italic text-[#E8CF9A]/85">
+                {c.hijri}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="my-4 flex items-center justify-center gap-3">
+          <span className="h-px w-10 bg-[#D4AF6A]/55" />
+          <span className="size-1.5 rotate-45 border border-[#E8CF9A]" />
+          <span className="h-px w-10 bg-[#D4AF6A]/55" />
+        </div>
+
+        <p className="text-[10.5px] font-medium tracking-[0.22em] text-[#FAF3E7]/90 uppercase">
+          After Namaz-e-Asar
+        </p>
+        <p className="mt-1 text-[11.5px] font-semibold tracking-[0.22em] text-[#E8CF9A] uppercase">
+          Aqsa Masjid, Yerwada
+        </p>
+
+        <a
+          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+            'Aqsa Masjid, Yerwada, Pune'
+          )}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#D4AF6A]/65 bg-[#B38E5D] px-6 py-2 text-[10px] font-medium tracking-[0.22em] text-[#240C0C] uppercase shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition-transform hover:bg-[#C69F6B] active:scale-95"
+        >
+          <MapPin className="size-3.5" />
+          <span>Directions</span>
+        </a>
+      </Reveal>
     </section>
   );
 }
