@@ -5,7 +5,7 @@ import { Reveal } from './ui';
 const summaryDates = [
   { title: 'Kaif Nikah', date: '25', day: 'Friday', time: 'After Asar' },
   { title: 'Zahir Nikah', date: '26', day: 'Saturday', time: 'After Asar' },
-  { title: 'Walima', date: '27', day: 'Sunday', time: '7:00 PM' },
+  { title: 'Reception', date: '27', day: 'Sunday', time: '7:00 PM' },
 ];
 
 const nikkahCeremonies = [
@@ -33,10 +33,9 @@ const nikkahCeremonies = [
   },
 ];
 
-const walimaEvent = {
-  arabic: 'دعوة وليمة',
-  title: 'Dawat-e-Walima',
-  subtitle: 'Reception of Kaif & Shifa and Zahir & Nabiya',
+const receptionEvent = {
+  title: 'Reception',
+  subtitle: 'Kaif & Shifa · Zahir & Nabiya',
   day: 'Sunday',
   date: '27 December 2026',
   hijri: '17 Rajab, 1448 Hijri',
@@ -48,7 +47,7 @@ const walimaEvent = {
 
 function UnifiedNikkahSection() {
   return (
-    <section className="relative isolate flex min-h-dvh flex-col items-center justify-start overflow-hidden bg-[#24080D] pt-[22dvh] pb-24 text-center sm:pt-[23dvh]">
+    <section className="relative isolate flex min-h-dvh flex-col items-center justify-start overflow-hidden bg-[#24080D] pt-[27dvh] pb-20 text-center sm:pt-[28dvh]">
       <img
         src="/images/nikkah-masjid-arch.jpg"
         alt=""
@@ -60,7 +59,7 @@ function UnifiedNikkahSection() {
       <Reveal className="relative z-10 mx-auto flex w-full max-w-[330px] flex-col items-center px-4 text-[#FAF3E7] [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]">
         <Moon className="size-5 stroke-[1.5] text-[#E8CF9A]" />
 
-        <h2 className="mt-2 font-script text-[46px] leading-none text-[#FAF3E7] sm:text-[52px]">
+        <h2 className="mt-2 font-serif text-[28px] font-medium tracking-[0.28em] text-[#FAF3E7] uppercase sm:text-[32px]">
           Nikkah
         </h2>
 
@@ -139,76 +138,77 @@ export default function EventTimeline() {
       {/* Unified Cream Mughal Archway for Kaif & Zahir Nikkah */}
       <UnifiedNikkahSection />
 
-      {/* Dawat-e-Walima (Custom Evening Garden Mughal Archway) */}
-      <section className="relative isolate flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-[#240811] px-[15%] pt-32 pb-36 text-center sm:px-[16%] sm:pt-36 sm:pb-40">
+      {/* Reception (Open-Air Garden Lawn with Soft Ivory Mist, No Box) */}
+      <section className="relative isolate flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-[#F5EFE6] px-6 pt-24 pb-16 text-center">
         <img
-          src="/images/walima-garden-arch.jpg"
-          alt=""
+          src="/images/reception-lawn.jpg"
+          alt="Reception garden lawn"
           draggable="false"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center select-none"
         />
+        {/* Soft radial ivory mist in the center only — no box, keeps flowers & lawn visible */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse at 50% 48%, rgba(28,6,14,0.62) 0%, rgba(28,6,14,0.34) 48%, rgba(28,6,14,0) 75%)',
+              'radial-gradient(ellipse 90% 56% at 50% 52%, rgba(251,246,238,0.96) 0%, rgba(251,246,238,0.85) 48%, rgba(251,246,238,0.3) 76%, rgba(251,246,238,0) 95%)',
           }}
           aria-hidden="true"
         />
 
-        <Reveal className="relative z-10 mx-auto flex w-full max-w-[340px] flex-col items-center [text-shadow:0_2px_10px_rgba(0,0,0,0.55)]">
-          <p className="font-arabic text-[28px] leading-tight text-[#E8CF9A] sm:text-[32px]" dir="rtl">
-            {walimaEvent.arabic}
+        <Reveal className="relative z-10 mx-auto flex w-full max-w-[420px] flex-col items-center text-[#3D1017] [text-shadow:0_1px_12px_rgba(255,250,242,0.95)]">
+          <p className="text-[11px] font-semibold tracking-[0.32em] text-[#7A3B43] uppercase">
+            Evening Garden Reception
           </p>
-          <h2 className="mt-1.5 font-serif text-[26px] font-medium tracking-[0.14em] text-[#FAF3E7] uppercase sm:text-[30px]">
-            {walimaEvent.title}
+          <h2 className="mt-2 font-serif text-[38px] font-semibold tracking-[0.22em] text-[#3D1017] uppercase sm:text-[44px]">
+            {receptionEvent.title}
           </h2>
-          <p className="mt-1.5 font-serif text-[14px] italic leading-snug text-[#E8CF9A]/90 sm:text-[15px]">
-            {walimaEvent.subtitle}
+          <p className="mt-2.5 font-serif text-[20px] font-medium italic tracking-wide text-[#5B1D26] sm:text-[23px]">
+            {receptionEvent.subtitle}
           </p>
 
-          <div className="my-4 flex items-center justify-center gap-3">
-            <span className="h-px w-10 bg-[#D4AF6A]/55" />
-            <span className="size-1.5 rotate-45 border border-[#E8CF9A]" />
-            <span className="h-px w-10 bg-[#D4AF6A]/55" />
+          <div className="my-5 flex items-center justify-center gap-3">
+            <span className="h-px w-12 bg-[#8C5B5E]/50" />
+            <span className="size-2 rotate-45 border border-[#6B2D35]" />
+            <span className="h-px w-12 bg-[#8C5B5E]/50" />
           </div>
 
-          <p className="text-[10.5px] font-medium tracking-[0.28em] text-[#E8CF9A]/85 uppercase">
-            {walimaEvent.day}
+          <p className="text-xs font-semibold tracking-[0.3em] text-[#6B2D35] uppercase">
+            {receptionEvent.day}
           </p>
-          <p className="mt-1 font-serif text-[36px] font-semibold italic leading-none text-[#FAF3E7] sm:text-[42px]">
-            27<sup className="ml-0.5 text-[18px] font-medium">th</sup>
+          <p className="mt-1.5 font-serif text-[52px] font-bold italic leading-none text-[#3D1017] sm:text-[60px]">
+            27<sup className="ml-0.5 text-[24px] font-semibold text-[#7A3B43]">th</sup>
           </p>
-          <p className="mt-1.5 text-[11px] font-medium tracking-[0.26em] text-[#FAF3E7] uppercase sm:text-xs">
+          <p className="mt-2 text-[13px] font-semibold tracking-[0.28em] text-[#3D1017] uppercase sm:text-sm">
             December 2026
           </p>
-          <p className="mt-1 font-serif text-[13px] italic text-[#E8CF9A]">
-            {walimaEvent.hijri}
+          <p className="mt-1.5 font-serif text-[15px] font-medium italic text-[#7A3B43]">
+            {receptionEvent.hijri}
           </p>
-          <p className="mt-0.5 text-[10.5px] font-medium tracking-[0.2em] text-[#FAF3E7]/90 uppercase">
-            {walimaEvent.time}
+          <p className="mt-1 text-xs font-semibold tracking-[0.22em] text-[#3D1017]/90 uppercase">
+            {receptionEvent.time}
           </p>
 
-          <div className="my-4 flex items-center justify-center gap-3">
-            <span className="h-px w-10 bg-[#D4AF6A]/55" />
-            <MapPin className="size-3.5 text-[#E8CF9A]" />
-            <span className="h-px w-10 bg-[#D4AF6A]/55" />
+          <div className="my-5 flex items-center justify-center gap-3">
+            <span className="h-px w-12 bg-[#8C5B5E]/50" />
+            <MapPin className="size-4 text-[#6B2D35]" />
+            <span className="h-px w-12 bg-[#8C5B5E]/50" />
           </div>
 
-          <p className="font-serif text-[20px] font-medium tracking-[0.06em] text-[#FAF3E7] uppercase sm:text-[22px]">
-            {walimaEvent.venue}
+          <p className="font-serif text-[24px] font-semibold tracking-[0.06em] text-[#3D1017] uppercase sm:text-[28px]">
+            {receptionEvent.venue}
           </p>
-          <p className="mt-1 max-w-[260px] text-[11.5px] leading-relaxed tracking-[0.08em] text-[#FAF3E7]/80">
-            {walimaEvent.address}
+          <p className="mt-1.5 max-w-[300px] text-[13.5px] font-medium leading-relaxed tracking-[0.05em] text-[#4E2328] sm:text-[14.5px]">
+            {receptionEvent.address}
           </p>
 
           <a
-            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(walimaEvent.mapQuery)}`}
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(receptionEvent.mapQuery)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF6A]/60 bg-[#B38E5D] px-6 py-2 text-[10.5px] font-medium tracking-[0.22em] text-[#240C0C] uppercase shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-transform hover:bg-[#C69F6B] active:scale-95"
+            className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#4E151D] px-7 py-2.5 text-xs font-medium tracking-[0.24em] text-[#FAF3E7] uppercase shadow-[0_8px_24px_rgba(61,16,23,0.32)] transition-transform hover:bg-[#3B0F15] active:scale-95"
           >
-            <Navigation className="size-3.5" />
+            <Navigation className="size-4" />
             <span>Directions</span>
           </a>
         </Reveal>

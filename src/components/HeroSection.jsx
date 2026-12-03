@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
-import { ChevronDown, Pause, Play } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 
 function MonogramCrest() {
   return (
@@ -127,6 +127,12 @@ function UnifiedArchSection() {
   const stage2Opacity = useTransform(scrollYProgress, [0.34, 0.38, 0.65, 0.7], [0, 1, 1, 0]);
   const stage3Opacity = useTransform(scrollYProgress, [0.68, 0.72, 1], [0, 1, 1]);
 
+  // Subtle scroll-linked glide & scale for each single couple standing on the marble floor
+  const couple2Scale = useTransform(scrollYProgress, [0.34, 0.7], [0.94, 1.04]);
+  const couple2Y = useTransform(scrollYProgress, [0.34, 0.7], [12, -4]);
+  const couple3Scale = useTransform(scrollYProgress, [0.68, 1], [0.94, 1.04]);
+  const couple3Y = useTransform(scrollYProgress, [0.68, 1], [12, -4]);
+
   useMotionValueEvent(p1, 'change', (v) => {
     stage1Ref.current?.style.setProperty('--p', v.toFixed(4));
   });
@@ -147,6 +153,46 @@ function UnifiedArchSection() {
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center select-none"
         />
 
+        {/* Single couple photo crossfading with scroll for Stage 2 (Kaif & Shifa) */}
+        <motion.div
+          style={{ opacity: stage2Opacity, scale: couple2Scale, y: couple2Y }}
+          className="pointer-events-none absolute inset-x-0 bottom-[5%] z-[5] flex flex-col items-center justify-end select-none"
+          aria-hidden="true"
+        >
+          <img
+            src="/images/couple-walking.png"
+            alt=""
+            draggable="false"
+            className="h-[22dvh] max-h-[195px] w-auto object-contain object-bottom brightness-[0.94] contrast-[1.03] drop-shadow-[0_10px_22px_rgba(0,0,0,0.65)] sm:h-[24dvh] sm:max-h-[215px]"
+          />
+          <div
+            className="-mt-2 h-3 w-36 rounded-full opacity-70 blur-[3px] sm:w-44"
+            style={{
+              background: 'radial-gradient(ellipse at center, rgba(20,4,6,0.6) 0%, transparent 72%)',
+            }}
+          />
+        </motion.div>
+
+        {/* Single couple photo crossfading with scroll for Stage 3 (Zahir & Nabiya) */}
+        <motion.div
+          style={{ opacity: stage3Opacity, scale: couple3Scale, y: couple3Y }}
+          className="pointer-events-none absolute inset-x-0 bottom-[5%] z-[5] flex flex-col items-center justify-end select-none"
+          aria-hidden="true"
+        >
+          <img
+            src="/images/couple-2-poster.png"
+            alt=""
+            draggable="false"
+            className="h-[22dvh] max-h-[195px] w-auto object-contain object-bottom brightness-[0.94] contrast-[1.03] drop-shadow-[0_10px_22px_rgba(0,0,0,0.65)] sm:h-[24dvh] sm:max-h-[215px]"
+          />
+          <div
+            className="-mt-2 h-3 w-36 rounded-full opacity-70 blur-[3px] sm:w-44"
+            style={{
+              background: 'radial-gradient(ellipse at center, rgba(20,4,6,0.6) 0%, transparent 72%)',
+            }}
+          />
+        </motion.div>
+
         <div className="relative z-10 mx-auto flex h-full w-full max-w-[360px] items-center justify-center [text-shadow:0_2px_10px_rgba(0,0,0,0.55)]">
           {/* Stage 1: Bismillah & House of Deoda */}
           <motion.div
@@ -161,11 +207,11 @@ function UnifiedArchSection() {
           <motion.div
             ref={stage2Ref}
             style={{ opacity: stage2Opacity, '--p': 0 }}
-            className="absolute inset-0 flex flex-col items-center justify-center"
+            className="absolute inset-0 flex flex-col items-center justify-center pb-[15dvh] sm:pb-[17dvh]"
           >
             <ArchWeddingDetails
               progress={p2}
-              groom="Kaif Khan Deoda"
+              groom="Kaif Khan"
               groomParent="Son of Mr. Javed Maqbool Khan Deoda"
               bride="Shifa Khan"
               brideParent="Daughter of Mr. Anzar Rahim Khan"
@@ -179,13 +225,13 @@ function UnifiedArchSection() {
           <motion.div
             ref={stage3Ref}
             style={{ opacity: stage3Opacity, '--p': 0 }}
-            className="absolute inset-0 flex flex-col items-center justify-center"
+            className="absolute inset-0 flex flex-col items-center justify-center pb-[15dvh] sm:pb-[17dvh]"
           >
             <ArchWeddingDetails
               progress={p3}
-              groom="Zahir Khan Deoda"
+              groom="Zahir Khan"
               groomParent="Son of Mr. Wahid Gulamnabi Khan Deoda"
-              bride="Nabiya Langa"
+              bride="Nabiya Khan"
               brideParent="Daughter of Mr. Iqbal Mohiddin Khan Langa"
               nikkahDate="Nikkah · Saturday, 26th December 2026"
               hijriDate="16th Rajab, 1448 Hijri"
@@ -315,7 +361,7 @@ function ArchBismillahContent({ progress }) {
   );
 }
 
-export default function HeroSection({ isMuted, onToggleMute }) {
+export default function HeroSection() {
   const heroRef = useRef(null);
   const [heroRevealed, setHeroRevealed] = useState(false);
 
@@ -425,7 +471,7 @@ export default function HeroSection({ isMuted, onToggleMute }) {
             </motion.div>
           </div>
 
-          <div className="absolute inset-x-0 bottom-7 z-10 flex flex-col items-center gap-3">
+          <div className="absolute inset-x-0 bottom-20 z-10 flex flex-col items-center">
             <motion.button
               type="button"
               onClick={handleScrollCue}
@@ -440,25 +486,6 @@ export default function HeroSection({ isMuted, onToggleMute }) {
                 <ChevronDown className="size-4 stroke-[1.75]" />
               </motion.span>
             </motion.button>
-
-            <button
-              type="button"
-              onClick={onToggleMute}
-              aria-label={isMuted ? 'Play music' : 'Pause music'}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#E8CF9A]/40 bg-[#B38E5D]/85 px-5 py-2 text-[11px] font-medium tracking-[0.22em] text-[#2A1710] uppercase shadow-[0_6px_20px_rgba(30,15,8,0.25)] backdrop-blur-sm transition-transform hover:bg-[#A68150] active:scale-95"
-            >
-              {isMuted ? (
-                <>
-                  <Play className="size-3.5 fill-current" />
-                  <span>Play</span>
-                </>
-              ) : (
-                <>
-                  <Pause className="size-3.5 fill-current" />
-                  <span>Pause</span>
-                </>
-              )}
-            </button>
           </div>
         </div>
       </section>
