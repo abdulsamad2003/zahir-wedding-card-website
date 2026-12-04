@@ -3,6 +3,7 @@ import { MapPin, Phone } from 'lucide-react';
 import { Ornament, Reveal, SectionTitle } from './ui';
 
 const compliments = [
+  'Haji Gulam Mustafa Maqbool Khan Deoda',
   'Haji Gulam Hussain Khan Deoda',
   'Haji Anwar Karim Khan Deoda',
   'Haji Gulam Nabi Maqbool Khan Deoda',
