@@ -31,31 +31,14 @@ function RoyalPalaceCrest() {
   return (
     <div className="mx-auto max-w-[440px] rounded-3xl border border-[#C8A05B]/45 bg-[#38070D] px-6 py-8 text-[#FAF3E7] shadow-[0_20px_50px_rgba(45,10,15,0.28)]">
       <div className="relative rounded-2xl border border-[#D4AF6A]/30 px-5 py-7">
-        {/* Luxury Crown & Palace Emblem */}
-        <svg
-          viewBox="0 0 80 44"
-          className="mx-auto h-9 w-16 text-[#D4AF6A]"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M40 4 L47 16 L62 11 L56 26 H24 L18 11 L33 16 Z"
-            stroke="currentColor"
-            strokeWidth="1.4"
-            fill="currentColor"
-            fillOpacity="0.16"
-          />
-          <path d="M22 31 H58" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-          <path d="M16 36 H64" stroke="currentColor" strokeWidth="1" strokeOpacity="0.6" strokeLinecap="round" />
-          <circle cx="40" cy="4" r="2" fill="currentColor" />
-          <circle cx="18" cy="11" r="1.8" fill="currentColor" />
-          <circle cx="62" cy="11" r="1.8" fill="currentColor" />
-        </svg>
-
-        <p className="mt-2 font-script text-[38px] leading-none text-[#E8CF9A] sm:text-[42px]">
-          Royal Palace
-        </p>
-        <p className="mt-1 text-[9.5px] font-medium tracking-[0.38em] text-[#D4AF6A]/85 uppercase">
+        {/* Royal Palace Logo */}
+        <img
+          src="/images/royal-palace-logo.png"
+          alt="Royal Palace"
+          draggable="false"
+          className="mx-auto h-28 w-auto object-contain drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)] select-none sm:h-32"
+        />
+        <p className="mt-3 text-[9.5px] font-medium tracking-[0.38em] text-[#D4AF6A]/85 uppercase">
           Residence &amp; RSVP
         </p>
 
